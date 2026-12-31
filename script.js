@@ -1,5 +1,7 @@
 // Fill these in to show contact buttons on the site.
 const CONTACT = {
+  phone: "+96181015277",
+  phoneDisplay: "+961 81 015 277",
   email: "",
   instagram: "",
   linkedin: "",
@@ -10,8 +12,11 @@ const ROLES = ["UI/UX designer", "graphic designer", "digital media creative", "
 
 function renderContact() {
   const container = document.getElementById("contact-actions");
+  const phoneDigits = CONTACT.phone.replace(/\D/g, "");
   const links = [
-    CONTACT.email && { href: `mailto:${CONTACT.email}`, label: "Email me", primary: true },
+    CONTACT.phone && { href: `https://wa.me/${phoneDigits}`, label: "WhatsApp me", primary: true },
+    CONTACT.phone && { href: `tel:${CONTACT.phone}`, label: `Call ${CONTACT.phoneDisplay}` },
+    CONTACT.email && { href: `mailto:${CONTACT.email}`, label: "Email me" },
     CONTACT.instagram && { href: CONTACT.instagram, label: "Instagram" },
     CONTACT.linkedin && { href: CONTACT.linkedin, label: "LinkedIn" },
     CONTACT.behance && { href: CONTACT.behance, label: "Behance" },
